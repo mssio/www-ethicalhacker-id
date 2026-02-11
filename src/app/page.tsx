@@ -6,6 +6,14 @@ export default function ComingSoon() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion) {
+      return;
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       setMousePosition({
         x: (e.clientX / window.innerWidth) * 100,
@@ -39,9 +47,9 @@ export default function ComingSoon() {
 
       {/* Floating orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-1/4 h-64 w-64 animate-pulse rounded-full bg-cyan-500/10 blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 animate-pulse rounded-full bg-violet-500/10 blur-3xl [animation-delay:1s]" />
-        <div className="absolute right-1/3 top-1/2 h-48 w-48 animate-pulse rounded-full bg-emerald-500/10 blur-3xl [animation-delay:2s]" />
+        <div className="absolute left-1/4 top-1/4 h-64 w-64 motion-safe:animate-pulse motion-reduce:animate-none rounded-full bg-cyan-500/10 blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 motion-safe:animate-pulse motion-reduce:animate-none rounded-full bg-violet-500/10 blur-3xl [animation-delay:1s]" />
+        <div className="absolute right-1/3 top-1/2 h-48 w-48 motion-safe:animate-pulse motion-reduce:animate-none rounded-full bg-emerald-500/10 blur-3xl [animation-delay:2s]" />
       </div>
 
       {/* Content */}
