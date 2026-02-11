@@ -55,7 +55,7 @@ export default function ComingSoon() {
             </span>
           </div>
           <span className="font-mono text-xl font-semibold tracking-tight">
-            Dev<span className="text-cyan-400">Next</span>
+            Ethical <span className="text-cyan-400">Hacker</span>
           </span>
         </div>
 

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DevNext - Tech Blog Coming Soon",
+  title: "Ethical Hacker - Tech Blog Coming Soon",
   description: "Exploring the future of technology, one line of code at a time. AI/ML, Web Development, Cloud, Security, and DevOps.",
 };
 
